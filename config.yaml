@@ -1,0 +1,12 @@
+model: gpt-5.4-mini
+num_conversations: 5
+max_turns: 8
+topics:
+  - password reset
+  - duplicate charge
+  - missing delivery
+moods:
+  - calm
+  - frustrated
+  - anxious
+output_path: data/conversations.jsonl
