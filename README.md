@@ -65,6 +65,8 @@ Live generation uses a billable API request for each reply and writes to `data/c
 
 To try other settings, copy the YAML and pass its path with `python generate.py --config another.yaml --dry-run`. Choose a fresh output path when you want a separate dataset.
 
+To repeat the topic and mood choices in a fresh dataset, use `python generate.py --dry-run --seed 42`. Keep the same seed and the same ordered lists of topics and moods when you resume. Each conversation ID gets its own choices, even if an earlier run skipped that ID. Live replies can vary between runs.
+
 The customer opens the chat. After the agent has replied, the first customer message that confirms the fix ends the conversation with `stop_reason` set to `resolved`. A standalone goodbye ends it with `farewell`, and reaching the limit gives `max_turns`. The SDK retries a transient failure up to twice with backoff. If a conversation still fails, the generator prints its ID and tries the remaining conversations. Rerun to fill the gap.
 
 Each completed line is flushed to disk. A lock prevents two generators from writing to the same file at once. If a write was interrupted mid-line, the generator saves the incomplete bytes in a `.partial` file before resuming.

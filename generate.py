@@ -16,7 +16,7 @@ from support_chat.dialogue import simulate
 from support_chat.storage import Dataset
 
 
-def run(settings: Settings, dry_run: bool) -> int:
+def run(settings: Settings, dry_run: bool, seed: int | None = None) -> int:
     output = settings.dataset_path(dry_run)
     written = skipped = failed = 0
     bot = None
@@ -33,8 +33,10 @@ def run(settings: Settings, dry_run: bool) -> int:
                     if not os.environ.get("OPENAI_API_KEY", "").strip():
                         raise ValueError("Set OPENAI_API_KEY or run with --dry-run.")
                     bot = LiveBot(settings.model)
-            topic = random.choice(settings.topics)
-            mood = random.choice(settings.moods)
+            # Assign each ID its own seeded stream so skipped slots never shift the choices.
+            rng = random if seed is None else random.Random(f"{seed}:{identifier}")
+            topic = rng.choice(settings.topics)
+            mood = rng.choice(settings.moods)
             try:
                 messages, reason = simulate(bot, topic, mood, settings.max_turns)
             except Exception as error:
@@ -64,12 +66,13 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.yaml"),
                         help="YAML settings file (default: config.yaml beside this script)")
     parser.add_argument("--dry-run", action="store_true", help="generate offline with scripted replies")
+    parser.add_argument("--seed", type=int, help="repeat topic and mood choices for each conversation ID")
     args = parser.parse_args()
     try:
         settings = read_settings(args.config)
         if not args.dry_run:
             load_dotenv(args.config.resolve().with_name(".env"), override=False)
-        return run(settings, args.dry_run)
+        return run(settings, args.dry_run, seed=args.seed)
     except (OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(2, f"Generation stopped: {error}\n")
 

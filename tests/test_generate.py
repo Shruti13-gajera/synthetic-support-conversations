@@ -28,9 +28,9 @@ class GenerateTests(unittest.TestCase):
         self.settings = read_settings(self.config)
         self.path = self.settings.dataset_path(True)
 
-    def run_offline(self, settings):
+    def run_offline(self, settings, seed=None):
         with redirect_stdout(io.StringIO()):
-            return generate.run(settings, True)
+            return generate.run(settings, True, seed=seed)
 
     def test_dry_run_writes_schema_and_resume_is_byte_preserving(self):
         with patch.dict(os.environ, clear=True), patch("generate.LiveBot") as live:
@@ -67,6 +67,25 @@ class GenerateTests(unittest.TestCase):
         after = self.path.read_bytes()
         self.assertTrue(after.startswith(before))
         self.assertEqual(json.loads(after.splitlines()[-1])["id"], "conv-000002")
+
+    def test_seed_repeats_choices_in_fresh_and_gapped_datasets(self):
+        def choices(path):
+            records = [json.loads(line) for line in path.read_bytes().splitlines()]
+            return {row["id"]: (row["topic"], row["mood"]) for row in records}
+
+        command = ["generate.py", "--config", str(self.config), "--dry-run", "--seed", "0"]
+        with patch("sys.argv", command), redirect_stdout(io.StringIO()):
+            self.assertEqual(generate.main(), 0)
+        expected = choices(self.path)
+        fresh = replace(self.settings, output_path=self.root / "other.jsonl")
+        self.assertEqual(self.run_offline(fresh, seed=0), 0)
+        self.assertEqual(choices(fresh.dataset_path(True)), expected)
+
+        first, _, third = self.path.read_bytes().splitlines(keepends=True)
+        self.path.write_bytes(first + third)
+        self.assertEqual(self.run_offline(self.settings, seed=0), 0)
+        self.assertTrue(self.path.read_bytes().startswith(first + third))
+        self.assertEqual(choices(self.path), expected)
 
     def test_invalid_yaml_settings_identify_the_field(self):
         original = self.config.read_text(encoding="utf-8")
