@@ -79,6 +79,14 @@ python clean.py data/conversations.dry-run.jsonl data/conversations.clean.jsonl
 
 The cleaner writes a separate file and reports how many records it kept or skipped. It skips empty or malformed rows, chats with fewer than three messages or eight words total, and duplicates. The first usable copy wins when two records share an ID or the same ordered dialogue after case and whitespace normalization. Set your own thresholds with `--min-messages` and `--min-words`. An existing cleaned destination is replaced when cleaning succeeds.
 
+## Summarize a dataset
+
+```sh
+python summarize.py data/conversations.clean.jsonl
+```
+
+The report shows how many conversations ended in resolution, the average number of messages, and the counts for each topic, mood and stop reason. Add `--json` for machine-readable output. You can also summarize a raw file. Each usable row counts once, including duplicates, and the report lists how many empty or malformed rows it skipped. For a resolution rate over distinct conversations, summarize the cleaned file.
+
 ## Run the tests
 
 ```sh
