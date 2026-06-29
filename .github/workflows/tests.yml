@@ -1,0 +1,38 @@
+name: Offline tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run the offline test suite
+        run: python -m unittest discover -s tests -v
+      - name: Generate a sample dataset
+        run: python generate.py --dry-run --seed 42
+      - name: Clean the sample dataset
+        run: python clean.py data/conversations.dry-run.jsonl data/conversations.clean.jsonl
+      - name: Summarize the clean dataset
+        run: python summarize.py data/conversations.clean.jsonl --json

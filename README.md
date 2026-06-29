@@ -95,6 +95,8 @@ python -m unittest discover -s tests -v
 
 All tests run offline. They exercise the real SDK against a simulated HTTP rate limit, check what each bot receives, and verify early stopping, resuming, interrupt recovery, and duplicate removal.
 
+On every push and pull request, GitHub Actions runs the tests on Linux with Python 3.11 and Windows with Python 3.13. Each job also generates, cleans and summarizes a sample dataset using the commands above. [View test runs](https://github.com/Shruti13-gajera/synthetic-support-conversations/actions/workflows/tests.yml)
+
 ## Project history
 
 The April through June 2026 author dates group the implementation into retrospective milestones. Git records the actual creation time of those commits in December 2026.
