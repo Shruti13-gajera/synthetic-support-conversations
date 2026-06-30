@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Explore synthetic customer-support conversations from the Python simulator. Choose a scenario, replay the exchange, or inspect its JSON.">
+  <title>Relay Studio · Conversation playground</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script defer src="./examples.js"></script>
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./" aria-label="Relay Studio home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Relay Studio</a>
+      <a class="source" href="https://github.com/Shruti13-gajera/synthetic-support-conversations"><span aria-hidden="true" class="code-mark">&lt;/&gt;</span> GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="small-line"></span> Customer support simulator</p>
+        <h1 id="title">Conversation <em>playground.</em></h1>
+        <p class="lede">Pick a scenario and explore the exchange between a customer bot and a support agent.</p>
+      </div>
+      <div class="art"><img src="./intercoms.webp" alt="An orange intercom and an ivory intercom connected by a coiled cord" width="850" height="390"></div>
+    </section>
+    <noscript><p>Enable JavaScript to browse and replay these conversations.</p></noscript>
+    <div class="workspace">
+      <aside class="config panel" aria-labelledby="settings-heading">
+        <div class="topline"><span class="sliders" aria-hidden="true"></span><h2 id="settings-heading">Scenario settings</h2></div>
+        <div class="config-body">
+          <h3 id="topic-label">Topic</h3>
+          <div id="topics" role="group" aria-labelledby="topic-label"></div>
+          <h3 id="mood-label">Customer mood</h3>
+          <div id="moods" role="group" aria-labelledby="mood-label"></div>
+        </div>
+        <div class="dataset-info"><span class="dataset-icon" aria-hidden="true">≡</span><div><strong>Offline dataset</strong><span id="count"></span></div></div>
+      </aside>
+      <section class="viewer panel" aria-labelledby="chat-title">
+        <div class="viewer-head">
+          <div class="section-label"><span class="on-air"></span> Conversation preview</div>
+          <div class="viewer-title"><h2 id="chat-title">Conversation</h2><div class="view-mode" role="group" aria-label="Display format"><button type="button" id="mode-chat" aria-pressed="true">Chat</button><button type="button" id="mode-json" aria-pressed="false">JSON</button></div></div>
+          <div class="meta-line"><span id="meta"></span><span class="separator" aria-hidden="true">·</span><span id="turns"></span></div>
+        </div>
+        <div class="viewer-content">
+          <ol id="messages" aria-label="Conversation messages"></ol>
+          <pre id="json-view" aria-label="Conversation JSON" tabindex="0" hidden></pre>
+        </div>
+        <div class="toolbar">
+          <span id="status" role="status"></span>
+          <div class="actions">
+            <button id="copy" type="button" class="secondary"><span class="copy-icon" aria-hidden="true"></span><span id="copy-label">Copy</span></button>
+            <button id="replay" type="button" class="primary"><span class="play-icon" aria-hidden="true"></span><span id="replay-label">Replay</span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer><span>Relay Studio</span><a href="https://github.com/Shruti13-gajera/synthetic-support-conversations#try-it-offline">Run the Python project <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>

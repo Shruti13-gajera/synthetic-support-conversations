@@ -2,6 +2,8 @@
 
 A customer bot brings a problem to a support bot. Each has its own instructions and sees the other bot's last reply as a new message. The generator saves the exchange as one line of JSON. Use the offline simulator to try the whole workflow for free.
 
+[Open the interactive web preview](https://shruti13-gajera.github.io/synthetic-support-conversations/). Choose a topic and mood, replay the exchange, or switch to JSON to inspect a sample. The preview runs in your browser using examples from the offline simulator.
+
 ## Set up
 
 Install Python 3.11 or newer and Git. Open a terminal in the folder where you want the project.
@@ -94,6 +96,8 @@ python -m unittest discover -s tests -v
 ```
 
 All tests run offline. They exercise the real SDK against a simulated HTTP rate limit, check what each bot receives, and verify early stopping, resuming, interrupt recovery, and duplicate removal.
+
+If you change the sample scenarios, run `python scripts/build_preview.py` to refresh the examples in `docs/`. Open `docs/index.html` to view the result locally.
 
 On every push and pull request, GitHub Actions runs the tests on Linux with Python 3.11 and Windows with Python 3.13. Each job also generates, cleans and summarizes a sample dataset using the commands above. [View test runs](https://github.com/Shruti13-gajera/synthetic-support-conversations/actions/workflows/tests.yml)
 
